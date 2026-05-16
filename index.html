@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Envelope Letter</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Arial, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(255, 118, 118, 0.45), transparent 34%),
+        linear-gradient(135deg, #7f0000 0%, #c31432 45%, #ff4b5c 100%);
+      overflow: hidden;
+    }
+
+    .envelope-wrapper {
+      width: min(82vw, 420px);
+      aspect-ratio: 1.45 / 1;
+      position: relative;
+      cursor: pointer;
+      filter: drop-shadow(0 24px 34px rgba(70, 0, 0, 0.32));
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .letter {
+      position: absolute;
+      left: 50%;
+      bottom: 22%;
+      width: 78%;
+      min-height: 68%;
+      padding: clamp(24px, 6vw, 42px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      color: #222222;
+      border-radius: 18px;
+      font-size: clamp(1.5rem, 5vw, 2.4rem);
+      font-weight: 600;
+      text-align: center;
+      box-shadow: 0 18px 32px rgba(75, 0, 0, 0.22);
+      transform: translate(-50%, 48%);
+      opacity: 0;
+      transition:
+        transform 900ms cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 380ms ease 120ms;
+      z-index: 1;
+    }
+
+    .envelope {
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #ff6b6b, #d9273d);
+      overflow: hidden;
+      z-index: 2;
+      box-shadow: inset 0 -8px 18px rgba(95, 0, 0, 0.18);
+    }
+
+    .envelope::before,
+    .envelope::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      width: 51%;
+      height: 100%;
+      background: linear-gradient(145deg, #ff555f, #bd1d32);
+      z-index: 3;
+    }
+
+    .envelope::before {
+      left: 0;
+      clip-path: polygon(0 0, 100% 50%, 0 100%);
+    }
+
+    .envelope::after {
+      right: 0;
+      clip-path: polygon(100% 0, 0 50%, 100% 100%);
+    }
+
+    .bottom-flap {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #f83f50, #b8132a);
+      clip-path: polygon(0 100%, 50% 42%, 100% 100%);
+      z-index: 4;
+    }
+
+    .top-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 62%;
+      background: linear-gradient(180deg, #ff7676, #dc263d);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 780ms cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 5;
+      box-shadow: 0 8px 20px rgba(75, 0, 0, 0.18);
+    }
+
+    .envelope-wrapper.open .top-flap {
+      transform: rotateX(180deg);
+    }
+
+    .envelope-wrapper.open .letter {
+      transform: translate(-50%, -55%);
+      opacity: 1;
+      transition-delay: 220ms;
+    }
+
+    @media (max-width: 480px) {
+      .envelope-wrapper {
+        width: 88vw;
+      }
+
+      .letter {
+        border-radius: 14px;
+      }
+
+      .envelope {
+        border-radius: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="envelope-wrapper" aria-label="Open envelope" role="button" tabindex="0">
+    <div class="letter">hola franquito</div>
+
+    <div class="envelope">
+      <div class="top-flap"></div>
+      <div class="bottom-flap"></div>
+    </div>
+  </div>
+
+  <script>
+    const envelope = document.querySelector(".envelope-wrapper");
+
+    function toggleEnvelope() {
+      envelope.classList.toggle("open");
+    }
+
+    envelope.addEventListener("click", toggleEnvelope);
+
+    envelope.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        toggleEnvelope();
+      }
+    });
+  </script>
+</body>
+</html>
